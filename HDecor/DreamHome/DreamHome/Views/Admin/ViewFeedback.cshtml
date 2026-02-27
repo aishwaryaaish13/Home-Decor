@@ -1,0 +1,57 @@
+﻿
+@{
+    ViewBag.Title = "ViewFeedback";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+@using DreamHome.Models
+@model IEnumerable<FeedbackMaster>
+<div class="row">
+    <div class="col-sm-12 text-center h3 mt-3 mb-0" style="padding-top:5px; padding-bottom:5px;font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif">Client's Feedback <i class="fa-fa-speaker-deck"></i></div>
+    </div>
+<p class="text-centre">@TempData["msg"]</p>
+<!--Details Start-->
+<div class="row">
+    <div class="col-sm-12">
+        <table class="table table-striped">
+            <tr class="bg-dark text-white" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;color:black;">
+                <th>S No.</th>
+                <th>Client's Detail</th>
+                <th>Feedback Topic</th>
+                <th>Feedback Message</th>
+                <th>Feedback Date</th>
+                </tr>
+            @{ 
+                int n = 1;
+                foreach(FeedbackMaster fm in Model)
+                {
+                    string picpath = string.Empty;
+                    if (fm.ClientMaster.Img_File.Length > 0)
+                    {
+                        picpath = "/Content/UserPics/" + fm.ClientMaster.Img_File;
+                    }
+                    else if (fm.ClientMaster.Gender == "Male")
+                    {
+                        picpath = "/Content/Images/male.jpeg";
+                    }
+                    else
+                    {
+                        picpath = "/Content/Images/female.jpeg";
+                    }
+                    <tr style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif">
+                        <td>@n</td>
+                        <td class="text-center"><img src="@picpath" width="60px" style="border-radius:50%" /><br />
+                        <span class="text-primary">@fm.ClientMaster.Name</span>
+                        </td>
+                        <td>@fm.Topic</td>
+                        <td>@fm.Message</td>
+                        <td>@fm.Feedback_DT</td>
+                    </tr>
+                }
+            }
+
+</table>
+</div>
+    </div>
+
+
+

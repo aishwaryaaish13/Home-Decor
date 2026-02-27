@@ -1,0 +1,58 @@
+﻿
+@{
+    ViewBag.Title = "AboutUs";
+    Layout = "~/Views/Shared/General_Layout.cshtml";
+}
+
+<link href="~/Content/css/Aboutus.css" rel="stylesheet" />
+<script>
+    function myFunction() {
+        var dots = document.getElementById("dots");
+        var moreText = document.getElementById("more");
+        var btnText = document.getElementById("myBtn");
+
+        if (dots.style.display === "none") {
+            dots.style.display = "inline";
+            btnText.innerHTML = "Read more";
+            moreText.style.display = "none";
+        } else {
+            dots.style.display = "none";
+            btnText.innerHTML = "Read less";
+            moreText.style.display = "inline";
+        }
+    }
+</script>
+<style>
+    #more {
+        display: none;
+    }
+</style>
+
+
+<section class="about" id="about" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">
+    <div class="about-img">
+        <img src="~/Content/Images/aboutus.jpg" />
+    </div>
+    <div class="about-text">
+        <h3>About Us</h3>
+       
+        <p>
+            <h7>
+                Home Decor is web application. Home Decor is no new  topic.
+                It means you can see people drawing painting on the wall of the
+                caves which they called there home, kept fire lighting everywhere,
+                Made some aromatic accessories. They also made sculptures and artwork.
+                <span id="dots">...</span><span id="more">
+                    Although their core reasons  must be that they  were creating history,
+                    or say they used fire for light, aromatic plant and spice to keep any rodents away.
+                    sculptures and art work to highlight their belief and culture etc.
+                </span>
+            </h7>
+        </p>
+
+        <button onclick="myFunction()" id="myBtn">Read More...</button>
+    </div>
+
+
+</section>
+

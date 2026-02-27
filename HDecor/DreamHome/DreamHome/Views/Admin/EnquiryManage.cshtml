@@ -1,0 +1,41 @@
+﻿
+@{
+    ViewBag.Title = "EnquiryManage";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+@using DreamHome.Models
+@model IEnumerable<EnquiryMaster>
+<div class="row">
+    <div class="col-sm-12" style="overflow:scroll">
+        <h3 class="text-center mt-3" style="color:black;font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">View Enquiry</h3>
+        <table class="table table-striped" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">
+            <tr  style="background-color:black; color:white">
+                <th>
+                    Enquiry ID
+                </th>
+                <th>Name</th>
+                <th>EmailId</th>
+                <th>MobileNo</th>
+                <th>Message</th>
+                <th>Enquiry_DT</th>
+
+            </tr>
+            @{
+                foreach (EnquiryMaster em in Model)
+                {
+                    <tr>
+                        <td>@em.EnquiryId</td>
+                        <td>@em.Name</td>
+                        <td>@em.EmailId</td>
+                        <td>@em.MobileNo</td>
+                        <td>@em.Message</td>
+                        <td>@em.Enquiry_DT</td>
+
+                    </tr>
+                }
+            }
+        </table>
+    </div>
+</div>
+

@@ -1,0 +1,140 @@
+﻿.h {
+    min-height: 20%;
+    background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white);
+    border: 1px #00ffffd9,rgb(245, 247, 246, 0.90)
+}
+.lines {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    padding-top: 10px;
+}
+ 
+
+
+
+
+
+
+
+    
+
+.menu {
+    background-color: white;
+
+}
+
+.nav-style {
+    color: black;
+    font-size: 20px;
+    background-color: aqua;
+     box-shadow:#00000073 10px 10px 5px;
+}
+.multi{
+    text-align:center;
+    background:linear-gradient(#ffffffcc,#a6eded80);
+  
+    color:black;
+    box-shadow:#b1f0ee7f 10px 10px 5px;
+}
+
+
+.Eq {
+    padding-top: 10px;
+}
+
+.slider {
+    min-height: 350px;
+    
+}
+.slider:hover{
+    background-color:#c1eeeecc;
+}
+
+.updates {
+    min-height: 45px;
+   
+}
+
+.main {
+    min-height: 450px;
+    
+    
+    font-size: 18px;
+    text-align: justify;
+}
+
+.footer-top {
+    color: white;
+    background-image: url('../images/background.jpg');
+}
+
+.border-bottom {
+    background-color: #b1f0ee7f;
+}
+
+.bottom-footer {
+    min-height: 40px;
+    background-color: #000000;
+}
+
+#h9 {
+    text-align: justify;
+}
+
+.services {
+    padding-top: 50px;
+}
+.menu{
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    padding-left: 15px;
+    text-transform: uppercase;
+}
+.nav1{
+    
+
+}
+    .btn-danger:hover{
+        background-color:black;
+        border-color:white;
+    }
+    .card:hover{
+        background-image:linear-gradient(to left,#ffffffe6,#45d7d7c2);
+    }
+    .c:hover{
+        background-color:#b3efec;
+    }
+.multi:hover {
+    background-color: #b3efec;
+}
+.footer-top {
+    box-shadow: #b1f0ee7f 10px 10px 5px;
+}
+.a1:hover{
+    background-color:aqua;
+}
+.g {
+    min-height: 40%;
+    background-image: url('../images/img/dark-wall-interior-design-scaled.jpeg');
+    color:white;
+}
+
+.htext {
+    position: absolute;
+    top: 30%;
+    left: 5%;
+    max-width: 600px;
+    z-index: 99;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+}
+
+    .htext h1 {
+        font-size: 4em;
+        font-family: 'Poppins', sans-serif;
+    }
+
+        .htext h1 span {
+            color: #2eafcc;
+            text-shadow: 2px 3px 5px white;
+        }

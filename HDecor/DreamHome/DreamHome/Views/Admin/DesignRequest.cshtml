@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewBag.Title = "DesignRequest";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+@using DreamHome.Models
+@model IEnumerable<RequestMaster>
+<div class="row" style="margin-top:10px;margin-bottom:10px;">
+    <div class="col-sm-12 text-center h3 mt-3" style="padding-top:5px;padding-bottom:5px;font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;"> Clients Request</div>
+
+    <!---Details starts-->
+    <div class="row">
+        <div class="col-sm-12" style="background-color:aliceblue; overflow:scroll;font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif">
+            <table class="table  table-sstriped">
+                <tr class="bg-dark text-white">
+                    <th>
+                        Request_Id
+                    </th>
+                    <th>Category</th>
+                    <th>Message</th>
+                    <th>Requested_By</th>
+                    <th>Requested_Dt</th>
+                </tr>
+                @{
+                    int n = 1;
+                    foreach (RequestMaster lm in Model)
+                    {
+                        <tr>
+                            <td>@lm.Request_Id</td>
+                            <td>@lm.Category</td>
+                            <td>@lm.Message</td>
+                            <td>@lm.Requested_By</td>
+                            <td>@lm.Requested_Dt</td>
+                        </tr>
+                        n++;
+                    }
+                }
+            </table>
+        </div>
+    </div>
+</div>
+
+
+

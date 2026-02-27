@@ -1,0 +1,109 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Welcome to Admin Zone | @ViewBag.Title </title>
+    <link href="~/Content/Images/Dlogo.png" rel="icon">
+
+    <link href="~/Content/Bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Content/Bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/Content/js/jquery-3.7.0.min.js"></script>
+    <link href="~/Content/fontawesome/css/all.css" rel="stylesheet" />
+    <script src="~/Content/fontawesome/js/all.js"></script>
+    <link href="~/Content/css/Admin_Layout_Style.css" rel="stylesheet" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row header" style="background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white);  ">
+            <div class="col-sm-2 logo">
+                <img src="~/Content/Images/Dlogo.png" height="150" width="200" />
+            </div>
+            <div class="col-sm-8 heading">
+                <h1 class="text-center" style="font-family: Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size: 32px; padding-top: 5%; text-transform: uppercase;"> Welcome to <span style="color:#60b6b1;"> Admin zone</span></h1>
+            </div>
+            <div class="col-sm-2 submenu">
+                <nav class="navbar navbar-expand-lg navbar-light">
+                    <div class="container-fluid">
+
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNavDropdown" style="margin-top:20%; margin-left:20%;">
+                            <ul class="navbar-nav">
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;">
+                                        <i class="fa-duotone fa-gear"></i>  Settings
+                                    </a>
+                                    <ul class="dropdown-menu" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;" aria-labelledby="navbarDropdownMenuLink">
+                                        <li>@Html.ActionLink("ChangePassword", "ChangePassword", "Admin", new { @class = "dropdown-item", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })</li>
+                                        <li>@Html.ActionLink("Logout", "Logout", "Admin", new { @class = "dropdown-item", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })</li>
+
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+        <div class="row main" style="min-height: 600px;">
+            <div class="col-sm-1 menu" style="margin-top: 25px; margin-left: 20px;">
+                <nav class="nav flex-column">
+
+                    @Html.ActionLink("Home", "Dashboard", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                    @Html.ActionLink("Notification", "AddNotification", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                    @Html.ActionLink("ViewEnquiry", "EnquiryManage", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                    @Html.ActionLink("MyClients", "MyClients", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                    @Html.ActionLink("PostDesigns", "PostDesigns", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                    @Html.ActionLink("MyDesigns", "MyDesigns", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                    @Html.ActionLink("DesignRequest", "DesignRequest", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                    @Html.ActionLink("SpecificDesign", "SpecificDesign", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                    @Html.ActionLink("ViewFeedBack", "ViewFeedback", "Admin", new { @class = "nav-link active", style = "color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px;" })
+
+                </nav>
+            </div>
+            <div class="col-sm-1"></div>
+            <div class="col-sm-9 childp">@RenderBody()</div>
+            <div class="col-sm-1"></div>
+        </div>
+        <div class="container-fluid">
+
+
+            <div clas="row" style="font-family: Cambria, Cochin, Georgia, Times, Times New Roman, serif">
+                <div class="row text-center p-1" style="font-size: 20px; background-color: black; color: white;">
+                    <div class="col-sm-6">
+                        <p>Copyright &copy; to<a href="https://www.mykss.in" target="_blank" style="text-decoration:none; color:white"> KSS Chitrakoot</a></p>
+                    </div>
+                    <div class="col-sm-6">
+                        <a href="/Admin/Developers" style="color: white; text-decoration: none;">
+                            <span>Developed By Students</span>
+
+
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

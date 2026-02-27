@@ -1,0 +1,156 @@
+﻿
+@{
+    ViewBag.Title = "Developers";
+    Layout = "~/Views/Shared/General_Layout.cshtml";
+}
+
+
+<style>
+
+    .container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+        .container .box {
+            position: relative;
+            width: 30rem;
+            height: 30rem;
+            margin: 4rem;
+        }
+
+            .container .box:hover .imgBox {
+                transform: translate(-3.5rem, -3.5rem);
+            }
+
+            .container .box:hover .content {
+                transform: translate(3.5rem, 3.5rem);
+            }
+
+    .imgBox {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        transition: all 0.5s ease-in-out;
+    }
+
+        .imgBox img {
+            width: 30rem;
+            height: 30rem;
+            object-fit: cover;
+            resize: both;
+        }
+
+    .content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 1.5rem;
+        display: flex;
+        justify-content: center;
+        background-color: #fff;
+        z-index: 1;
+        align-items: flex-end;
+        text-align: center;
+        transition: 0.5s ease-in-out;
+    }
+
+        .content h2 {
+            display: block;
+            font-size: 1rem;
+            color: #111;
+            font-weight: 500;
+            line-height: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .content span {
+            color: #555;
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+</style>
+
+<div class="container">
+    <div class="box">
+        <div class="imgBox" style="box-shadow:2px 2px 8px 5px;">
+            <img src="~/Content/images/akash.jpg" />
+        </div>
+        <div class="content" style="box-shadow:2px 2px 8px 5px;">
+            <h2>
+                Akash Dubey<br />
+                <span>Full Stack Developer
+                <br />Hellboyakash146@gmail.com<br />
+                9125624990</span>
+                
+            </h2>
+        </div>
+    </div>
+    <div class="box">
+        <div class="imgBox" style="box-shadow:2px 2px 8px 5px;">
+            <img src="~/Content/images/aish.jpg" />
+            
+
+        </div>
+        <div class="content" style="box-shadow:2px 2px 8px 5px;">
+            <h2>
+                Aishwarya<br />
+                <span>Full Stack Developer
+                <br />Aishwaryaaish763@gmail.com<br />
+                6207653156</span>
+            </h2>
+        </div>
+    </div>
+    <div class="box">
+        <div class="imgBox" style="box-shadow:2px 2px 8px 5px;">
+            <img src="~/Content/Images/more.jpeg" />
+        </div>
+        <div class="content" style="box-shadow:2px 2px 8px 5px;">
+            <h2>
+                Laxmi More<br />
+                <span>Full Stack Developer
+                <br />Laxmimore0506@gmail.com<br />
+                7991169325
+                </span>
+            </h2>
+        </div>
+    </div>
+    <div class="box">
+        <div class="imgBox" style="box-shadow:2px 2px 8px 5px;">
+            <img src="~/Content/images/nandu.png" />
+        </div>
+        <div class="content" style="box-shadow:2px 2px 8px 5px;">
+
+            <h2>
+                Anand Kumar<br />
+                <span>Full Stack Developer
+                <br />Anandkumarparoo@gmail.com
+                <br />9471289137</span>
+            </h2>
+
+        </div>
+    </div>
+    <div class="box">
+        <div class="imgBox" style="box-shadow:2px 2px 8px 5px;">
+            <img src="~/Content/images/ut.jpeg" />
+        </div>
+        <div class="content" style="box-shadow:2px 2px 8px 5px;">
+            <h2>
+                Utkarsh Singh<br />
+                <span>Full Stack Developer
+                <br />Us01292@gmail.com<br/>
+                9555072849</span>
+            </h2>
+        </div>
+    </div>
+</div>
+

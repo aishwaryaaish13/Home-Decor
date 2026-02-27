@@ -1,0 +1,490 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="HomeDecorDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ClientMaster">
+          <Key>
+            <PropertyRef Name="Email_Id" />
+          </Key>
+          <Property Name="Name" Type="varchar" MaxLength="100" />
+          <Property Name="Gender" Type="varchar" MaxLength="15" />
+          <Property Name="Mob_No" Type="varchar" MaxLength="20" />
+          <Property Name="Email_Id" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Img_File" Type="varchar" MaxLength="50" />
+          <Property Name="Reg_Dt" Type="datetime" />
+          <Property Name="Address" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="EnquiryMaster">
+          <Key>
+            <PropertyRef Name="EnquiryId" />
+          </Key>
+          <Property Name="EnquiryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="100" />
+          <Property Name="EmailId" Type="varchar" MaxLength="150" />
+          <Property Name="MobileNo" Type="varchar" MaxLength="50" />
+          <Property Name="Message" Type="varchar(max)" />
+          <Property Name="Enquiry_DT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="FeedbackMaster">
+          <Key>
+            <PropertyRef Name="Feedback_Id" />
+          </Key>
+          <Property Name="Feedback_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Topic" Type="varchar" MaxLength="50" />
+          <Property Name="Message" Type="varchar" MaxLength="200" />
+          <Property Name="UserId" Type="varchar" MaxLength="100" />
+          <Property Name="Feedback_DT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LoginMaster">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="pass" Type="varchar" MaxLength="100" />
+          <Property Name="UserType" Type="varchar" MaxLength="40" />
+        </EntityType>
+        <EntityType Name="NotificationMaster">
+          <Key>
+            <PropertyRef Name="Notification_Id" />
+          </Key>
+          <Property Name="Notification_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Notification_Text" Type="varchar(max)" />
+          <Property Name="Notification_DT" Type="datetime" />
+        </EntityType>
+        <EntityType Name="RequestMaster">
+          <Key>
+            <PropertyRef Name="Request_Id" />
+          </Key>
+          <Property Name="Request_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Category" Type="varchar" MaxLength="50" />
+          <Property Name="Message" Type="varchar(max)" />
+          <Property Name="Requested_By" Type="varchar" MaxLength="100" />
+          <Property Name="Requested_Dt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="SpecificDesignMaster">
+          <Key>
+            <PropertyRef Name="Design_Id" />
+          </Key>
+          <Property Name="Design_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="varchar" MaxLength="50" />
+          <Property Name="ForClient" Type="varchar" MaxLength="100" />
+          <Property Name="Design_Pic" Type="varchar" MaxLength="400" />
+          <Property Name="Upload_Dt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="UploadMaster">
+          <Key>
+            <PropertyRef Name="Upload_Id" />
+          </Key>
+          <Property Name="Upload_Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Category" Type="varchar" MaxLength="100" />
+          <Property Name="Title" Type="varchar" MaxLength="50" />
+          <Property Name="Description" Type="varchar" MaxLength="200" />
+          <Property Name="Img_File" Type="varchar" MaxLength="400" />
+          <Property Name="Upload_DT" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_FeedbackMaster_ClientMaster">
+          <End Role="ClientMaster" Type="Self.ClientMaster" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="FeedbackMaster" Type="Self.FeedbackMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientMaster">
+              <PropertyRef Name="Email_Id" />
+            </Principal>
+            <Dependent Role="FeedbackMaster">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FeedbackMaster_FeedbackMaster">
+          <End Role="FeedbackMaster" Type="Self.FeedbackMaster" Multiplicity="1" />
+          <End Role="FeedbackMaster1" Type="Self.FeedbackMaster" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="FeedbackMaster">
+              <PropertyRef Name="Feedback_Id" />
+            </Principal>
+            <Dependent Role="FeedbackMaster1">
+              <PropertyRef Name="Feedback_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FeedbackMaster_FeedbackMaster1">
+          <End Role="FeedbackMaster" Type="Self.FeedbackMaster" Multiplicity="1" />
+          <End Role="FeedbackMaster1" Type="Self.FeedbackMaster" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="FeedbackMaster">
+              <PropertyRef Name="Feedback_Id" />
+            </Principal>
+            <Dependent Role="FeedbackMaster1">
+              <PropertyRef Name="Feedback_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestMaster_ClientMaster">
+          <End Role="ClientMaster" Type="Self.ClientMaster" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="RequestMaster" Type="Self.RequestMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientMaster">
+              <PropertyRef Name="Email_Id" />
+            </Principal>
+            <Dependent Role="RequestMaster">
+              <PropertyRef Name="Requested_By" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SpecificDesignMaster_ClientMaster">
+          <End Role="ClientMaster" Type="Self.ClientMaster" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="SpecificDesignMaster" Type="Self.SpecificDesignMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientMaster">
+              <PropertyRef Name="Email_Id" />
+            </Principal>
+            <Dependent Role="SpecificDesignMaster">
+              <PropertyRef Name="ForClient" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HomeDecorDBModelStoreContainer">
+          <EntitySet Name="ClientMaster" EntityType="Self.ClientMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EnquiryMaster" EntityType="Self.EnquiryMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FeedbackMaster" EntityType="Self.FeedbackMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoginMaster" EntityType="Self.LoginMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NotificationMaster" EntityType="Self.NotificationMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RequestMaster" EntityType="Self.RequestMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SpecificDesignMaster" EntityType="Self.SpecificDesignMaster" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UploadMaster" EntityType="Self.UploadMaster" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_FeedbackMaster_ClientMaster" Association="Self.FK_FeedbackMaster_ClientMaster">
+            <End Role="ClientMaster" EntitySet="ClientMaster" />
+            <End Role="FeedbackMaster" EntitySet="FeedbackMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FeedbackMaster_FeedbackMaster" Association="Self.FK_FeedbackMaster_FeedbackMaster">
+            <End Role="FeedbackMaster" EntitySet="FeedbackMaster" />
+            <End Role="FeedbackMaster1" EntitySet="FeedbackMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FeedbackMaster_FeedbackMaster1" Association="Self.FK_FeedbackMaster_FeedbackMaster1">
+            <End Role="FeedbackMaster" EntitySet="FeedbackMaster" />
+            <End Role="FeedbackMaster1" EntitySet="FeedbackMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestMaster_ClientMaster" Association="Self.FK_RequestMaster_ClientMaster">
+            <End Role="ClientMaster" EntitySet="ClientMaster" />
+            <End Role="RequestMaster" EntitySet="RequestMaster" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SpecificDesignMaster_ClientMaster" Association="Self.FK_SpecificDesignMaster_ClientMaster">
+            <End Role="ClientMaster" EntitySet="ClientMaster" />
+            <End Role="SpecificDesignMaster" EntitySet="SpecificDesignMaster" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HomeDecorDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ClientMaster">
+          <Key>
+            <PropertyRef Name="Email_Id" />
+          </Key>
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Gender" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="Mob_No" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Email_Id" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Img_File" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Reg_Dt" Type="DateTime" Precision="3" />
+          <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="FeedbackMasters" Relationship="HomeDecorDBModel.FK_FeedbackMaster_ClientMaster" FromRole="ClientMaster" ToRole="FeedbackMaster" />
+          <NavigationProperty Name="RequestMasters" Relationship="HomeDecorDBModel.FK_RequestMaster_ClientMaster" FromRole="ClientMaster" ToRole="RequestMaster" />
+          <NavigationProperty Name="SpecificDesignMasters" Relationship="HomeDecorDBModel.FK_SpecificDesignMaster_ClientMaster" FromRole="ClientMaster" ToRole="SpecificDesignMaster" />
+        </EntityType>
+        <EntityType Name="EnquiryMaster">
+          <Key>
+            <PropertyRef Name="EnquiryId" />
+          </Key>
+          <Property Name="EnquiryId" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="EmailId" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="MobileNo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Enquiry_DT" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="LoginMaster">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="pass" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UserType" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="NotificationMaster">
+          <Key>
+            <PropertyRef Name="Notification_Id" />
+          </Key>
+          <Property Name="Notification_Id" Type="Int32" Nullable="false" />
+          <Property Name="Notification_Text" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Notification_DT" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityContainer Name="HomeDecorDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ClientMasters" EntityType="Self.ClientMaster" />
+          <EntitySet Name="EnquiryMasters" EntityType="Self.EnquiryMaster" />
+          <EntitySet Name="LoginMasters" EntityType="Self.LoginMaster" />
+          <EntitySet Name="NotificationMasters" EntityType="Self.NotificationMaster" />
+          <EntitySet Name="FeedbackMasters" EntityType="HomeDecorDBModel.FeedbackMaster" />
+          <AssociationSet Name="FK_FeedbackMaster_ClientMaster" Association="HomeDecorDBModel.FK_FeedbackMaster_ClientMaster">
+            <End Role="ClientMaster" EntitySet="ClientMasters" />
+            <End Role="FeedbackMaster" EntitySet="FeedbackMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FeedbackMaster_FeedbackMaster" Association="HomeDecorDBModel.FK_FeedbackMaster_FeedbackMaster">
+            <End Role="FeedbackMaster" EntitySet="FeedbackMasters" />
+            <End Role="FeedbackMaster1" EntitySet="FeedbackMasters" />
+          </AssociationSet>
+          <AssociationSet Name="FK_FeedbackMaster_FeedbackMaster1" Association="HomeDecorDBModel.FK_FeedbackMaster_FeedbackMaster1">
+            <End Role="FeedbackMaster" EntitySet="FeedbackMasters" />
+            <End Role="FeedbackMaster1" EntitySet="FeedbackMasters" />
+          </AssociationSet>
+          <EntitySet Name="UploadMasters" EntityType="HomeDecorDBModel.UploadMaster" />
+          <EntitySet Name="RequestMasters" EntityType="HomeDecorDBModel.RequestMaster" />
+          <AssociationSet Name="FK_RequestMaster_ClientMaster" Association="HomeDecorDBModel.FK_RequestMaster_ClientMaster">
+            <End Role="ClientMaster" EntitySet="ClientMasters" />
+            <End Role="RequestMaster" EntitySet="RequestMasters" />
+          </AssociationSet>
+          <EntitySet Name="SpecificDesignMasters" EntityType="HomeDecorDBModel.SpecificDesignMaster" />
+          <AssociationSet Name="FK_SpecificDesignMaster_ClientMaster" Association="HomeDecorDBModel.FK_SpecificDesignMaster_ClientMaster">
+            <End Role="ClientMaster" EntitySet="ClientMasters" />
+            <End Role="SpecificDesignMaster" EntitySet="SpecificDesignMasters" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="FeedbackMaster">
+          <Key>
+            <PropertyRef Name="Feedback_Id" />
+          </Key>
+          <Property Name="Feedback_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Topic" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Message" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="UserId" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Feedback_DT" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="ClientMaster" Relationship="HomeDecorDBModel.FK_FeedbackMaster_ClientMaster" FromRole="FeedbackMaster" ToRole="ClientMaster" />
+          <NavigationProperty Name="FeedbackMaster1" Relationship="HomeDecorDBModel.FK_FeedbackMaster_FeedbackMaster" FromRole="FeedbackMaster" ToRole="FeedbackMaster1" />
+          <NavigationProperty Name="FeedbackMaster2" Relationship="HomeDecorDBModel.FK_FeedbackMaster_FeedbackMaster" FromRole="FeedbackMaster1" ToRole="FeedbackMaster" />
+          <NavigationProperty Name="FeedbackMaster11" Relationship="HomeDecorDBModel.FK_FeedbackMaster_FeedbackMaster1" FromRole="FeedbackMaster" ToRole="FeedbackMaster1" />
+          <NavigationProperty Name="FeedbackMaster3" Relationship="HomeDecorDBModel.FK_FeedbackMaster_FeedbackMaster1" FromRole="FeedbackMaster1" ToRole="FeedbackMaster" />
+        </EntityType>
+        <Association Name="FK_FeedbackMaster_ClientMaster">
+          <End Type="HomeDecorDBModel.ClientMaster" Role="ClientMaster" Multiplicity="0..1" />
+          <End Type="HomeDecorDBModel.FeedbackMaster" Role="FeedbackMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientMaster">
+              <PropertyRef Name="Email_Id" />
+            </Principal>
+            <Dependent Role="FeedbackMaster">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FeedbackMaster_FeedbackMaster">
+          <End Type="HomeDecorDBModel.FeedbackMaster" Role="FeedbackMaster" Multiplicity="1" />
+          <End Type="HomeDecorDBModel.FeedbackMaster" Role="FeedbackMaster1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="FeedbackMaster">
+              <PropertyRef Name="Feedback_Id" />
+            </Principal>
+            <Dependent Role="FeedbackMaster1">
+              <PropertyRef Name="Feedback_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_FeedbackMaster_FeedbackMaster1">
+          <End Type="HomeDecorDBModel.FeedbackMaster" Role="FeedbackMaster" Multiplicity="1" />
+          <End Type="HomeDecorDBModel.FeedbackMaster" Role="FeedbackMaster1" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="FeedbackMaster">
+              <PropertyRef Name="Feedback_Id" />
+            </Principal>
+            <Dependent Role="FeedbackMaster1">
+              <PropertyRef Name="Feedback_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="UploadMaster">
+          <Key>
+            <PropertyRef Name="Upload_Id" />
+          </Key>
+          <Property Name="Upload_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Category" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Img_File" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="Upload_DT" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="RequestMaster">
+          <Key>
+            <PropertyRef Name="Request_Id" />
+          </Key>
+          <Property Name="Request_Id" Type="Int32" Nullable="false" />
+          <Property Name="Category" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Message" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Requested_By" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Requested_Dt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="ClientMaster" Relationship="HomeDecorDBModel.FK_RequestMaster_ClientMaster" FromRole="RequestMaster" ToRole="ClientMaster" />
+        </EntityType>
+        <Association Name="FK_RequestMaster_ClientMaster">
+          <End Type="HomeDecorDBModel.ClientMaster" Role="ClientMaster" Multiplicity="0..1" />
+          <End Type="HomeDecorDBModel.RequestMaster" Role="RequestMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientMaster">
+              <PropertyRef Name="Email_Id" />
+            </Principal>
+            <Dependent Role="RequestMaster">
+              <PropertyRef Name="Requested_By" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="SpecificDesignMaster">
+          <Key>
+            <PropertyRef Name="Design_Id" />
+          </Key>
+          <Property Name="Design_Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ForClient" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Design_Pic" Type="String" MaxLength="400" FixedLength="false" Unicode="false" />
+          <Property Name="Upload_Dt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="ClientMaster" Relationship="HomeDecorDBModel.FK_SpecificDesignMaster_ClientMaster" FromRole="SpecificDesignMaster" ToRole="ClientMaster" />
+        </EntityType>
+        <Association Name="FK_SpecificDesignMaster_ClientMaster">
+          <End Type="HomeDecorDBModel.ClientMaster" Role="ClientMaster" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="HomeDecorDBModel.SpecificDesignMaster" Role="SpecificDesignMaster" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientMaster">
+              <PropertyRef Name="Email_Id" />
+            </Principal>
+            <Dependent Role="SpecificDesignMaster">
+              <PropertyRef Name="ForClient" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HomeDecorDBModelStoreContainer" CdmEntityContainer="HomeDecorDBEntities">
+          <EntitySetMapping Name="ClientMasters">
+            <EntityTypeMapping TypeName="HomeDecorDBModel.ClientMaster">
+              <MappingFragment StoreEntitySet="ClientMaster">
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Mob_No" ColumnName="Mob_No" />
+                <ScalarProperty Name="Email_Id" ColumnName="Email_Id" />
+                <ScalarProperty Name="Img_File" ColumnName="Img_File" />
+                <ScalarProperty Name="Reg_Dt" ColumnName="Reg_Dt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EnquiryMasters">
+            <EntityTypeMapping TypeName="HomeDecorDBModel.EnquiryMaster">
+              <MappingFragment StoreEntitySet="EnquiryMaster">
+                <ScalarProperty Name="EnquiryId" ColumnName="EnquiryId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="EmailId" ColumnName="EmailId" />
+                <ScalarProperty Name="MobileNo" ColumnName="MobileNo" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Enquiry_DT" ColumnName="Enquiry_DT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoginMasters">
+            <EntityTypeMapping TypeName="HomeDecorDBModel.LoginMaster">
+              <MappingFragment StoreEntitySet="LoginMaster">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="pass" ColumnName="pass" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NotificationMasters">
+            <EntityTypeMapping TypeName="HomeDecorDBModel.NotificationMaster">
+              <MappingFragment StoreEntitySet="NotificationMaster">
+                <ScalarProperty Name="Notification_Id" ColumnName="Notification_Id" />
+                <ScalarProperty Name="Notification_Text" ColumnName="Notification_Text" />
+                <ScalarProperty Name="Notification_DT" ColumnName="Notification_DT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FeedbackMasters">
+            <EntityTypeMapping TypeName="HomeDecorDBModel.FeedbackMaster">
+              <MappingFragment StoreEntitySet="FeedbackMaster">
+                <ScalarProperty Name="Feedback_DT" ColumnName="Feedback_DT" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Topic" ColumnName="Topic" />
+                <ScalarProperty Name="Feedback_Id" ColumnName="Feedback_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UploadMasters">
+            <EntityTypeMapping TypeName="HomeDecorDBModel.UploadMaster">
+              <MappingFragment StoreEntitySet="UploadMaster">
+                <ScalarProperty Name="Upload_DT" ColumnName="Upload_DT" />
+                <ScalarProperty Name="Img_File" ColumnName="Img_File" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="Upload_Id" ColumnName="Upload_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RequestMasters">
+            <EntityTypeMapping TypeName="HomeDecorDBModel.RequestMaster">
+              <MappingFragment StoreEntitySet="RequestMaster">
+                <ScalarProperty Name="Requested_Dt" ColumnName="Requested_Dt" />
+                <ScalarProperty Name="Requested_By" ColumnName="Requested_By" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="Request_Id" ColumnName="Request_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SpecificDesignMasters">
+            <EntityTypeMapping TypeName="HomeDecorDBModel.SpecificDesignMaster">
+              <MappingFragment StoreEntitySet="SpecificDesignMaster">
+                <ScalarProperty Name="Upload_Dt" ColumnName="Upload_Dt" />
+                <ScalarProperty Name="Design_Pic" ColumnName="Design_Pic" />
+                <ScalarProperty Name="ForClient" ColumnName="ForClient" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Design_Id" ColumnName="Design_Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

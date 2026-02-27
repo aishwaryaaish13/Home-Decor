@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewBag.Title = "Feedback";
+    Layout = "~/Views/Shared/Client_Layout.cshtml";
+}
+
+<body>
+    <div class="row">
+        <div class="col-sm-4"></div>
+
+        <div class="col-sm-4" style="border: 0.5px solid black; padding-bottom: 2px; background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white); margin-top: 7%; box-shadow: 2px 2px 2px 2px #141313; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; width:460px;" >
+            <form action="/Client/FeedBack" method="post">
+                <center><h2 style="margin-top:5%;" class="text-center">FeedBack</h2></center>
+                <span style=" color:aquamarine;">@ViewBag.Message</span>
+                <h5 style="text-align:center"> Please write your valuable feedback here</h5>
+                <br />
+                <label for="exampleFormControlInput1">Tittle</label>
+                <center> <input type="text" class="form-control" id="exampleFormControlInput1" name="Topic" placeholder="Topic/Title of Feedback" /></center>
+                <br />
+                <label for="exampleFormControlTextarea1">Message</label>
+                <center><textarea class="form-control" name="Message" id="exampleFormControlTextarea1" rows="4" placeholder="Type your valuble feedback here"></textarea></center>
+                <br />
+                <center><input type="submit" value="Save Feedback" style="background-color:black; color:white; margin-bottom:3%;" /></center>
+            </form>
+        </div>
+
+        <div class="col-sm-4"></div>
+    </div>
+</body>
+

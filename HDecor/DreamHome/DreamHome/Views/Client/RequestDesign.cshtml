@@ -1,0 +1,36 @@
+﻿
+@{
+    ViewBag.Title = "RequestDesign";
+    Layout = "~/Views/Shared/Client_Layout.cshtml";
+}
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-2"></div>
+
+
+            <div class="col-sm-8 " style="border: 1px solid black; padding-bottom: 2px; width: 750px; box-shadow: 2px 2px 2px 2px #000000d9; margin-top: 7%; margin-left:3%">
+                <form action="/Client/RequestDesign" method="post" enctype="multipart/form-data">
+                    <center><h1 class="text-center" style="padding-top:2%;color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">Request Designs</h1></center>
+                    <h4>@ViewBag.Message</h4>
+                    <br />
+                    <label class="form-label" style="color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size:20px; ">Category</label>
+                    <select class="form-select" name="Category" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">
+                        <option>Category</option>
+                        <option>BedRoom</option>
+                        <option>Lawn</option>
+                        <option>DiningArea</option>
+                        <option>Kitchen</option>
+                    </select>
+                    <br />
+
+                    <center><textarea class="form-control" name="Message" id="exampleFormControlTextarea1" rows="4" placeholder="Message...." style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;"></textarea></center>
+                    <br />
+                    <button type="submit" class=" mb-4" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+

@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "SpecificDesign";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-2"></div>
+
+
+            <div class="col-sm-8 " style="border: solid; padding-bottom: 2px; width: 750px; box-shadow: 2px 2px 2px 2px #000000d9; margin-top: 7%;margin-bottom:5%;font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif ">
+                <form action="/Admin/SpecificDesign" method="post" enctype="multipart/form-data">
+                    <center><h1 class="text-center" style="padding-top:2%;color:black; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif">Specific  Designs</h1></center>
+                    <br />
+
+                    <p>@ViewBag.Message</p>
+                    <div class="form-group">
+                        @Html.DropDownList("ForClient", null, "Select Client", new { @class = "form-control" })
+                    </div>
+
+
+
+
+
+                    <label for="exampleFormControlInput1" style="color:white">Tittle</label>
+                    <center> <input type="text" class="form-control" id="exampleFormControlInput1" name="Title" placeholder="Topic/Title" /></center>
+                    <br />
+                    <label class="form-label" style="color:white">Category</label>
+                    <select class="form-select" name="Category">
+                        <option>Category</option>
+                        <option>BedRoom</option>
+                        <option>Lawn</option>
+                        <option>DiningArea</option>
+                        <option>Kitchen</option>
+                    </select>
+
+                    <br />
+                    <label for="exampleFormControlTextarea1" style="color:white">Description</label>
+                    <center><textarea class="form-control" name="Description" id="exampleFormControlTextarea1" rows="4" placeholder="Description...."></textarea></center>
+                    <br />
+                    <br />
+                    <h6 style="color:white">    Choose New Pic: <input type="file" name="Design_Pic" /></h6>
+                    <br />
+                    <button type="submit" class="btn btn-warning mb-4">Upload</button>
+
+
+                </form>
+            </div>
+
+            <div class="col-sm-2"></div>
+        </div>
+    </div>
+</body>

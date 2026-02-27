@@ -1,0 +1,43 @@
+﻿
+@{
+    ViewBag.Title = "MyDesign";
+    Layout = "~/Views/Shared/Client_Layout.cshtml";
+}
+
+
+@using DreamHome.Models
+@model IEnumerable<SpecificDesignMaster>
+
+<div class="row">
+
+    <div class="col-sm-12" style="display:flex;padding-top:6%;">
+
+
+
+        @{
+            int n = 1;
+            foreach(SpecificDesignMaster sm in Model)
+            {
+                <div class="card" style="width:13rem;margin-left:3%; box-shadow:2px 2px 8px 5px; border-radius:15%; margin-right:3%">
+
+                    <img src="/Content/Designs/@sm.Design_Pic" class="card-img-top" style="border-radius:15%; height:120px; width:13rem;" alt="...">
+                    <div class="card-body">
+                        <p class="card-text">@sm.Description</p>
+                    </div>
+
+                </div>
+                if (n % 3 == 0)
+                {
+                    <br />
+                }
+
+                n++;
+            }
+        }
+
+    </div>
+
+
+
+</div>
+

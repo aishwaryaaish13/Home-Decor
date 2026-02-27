@@ -1,0 +1,144 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Welcome to Client Zone | @ViewBag.Title </title>
+    <link href="~/Content/Images/Dlogo.png" rel="icon">
+
+    <link href="~/Content/Bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Content/Bootstrap/js/bootstrap.min.js"></script>
+    <script src="~/Content/js/jquery-3.7.0.min.js"></script>
+    <link href="~/Content/fontawesome/css/all.css" rel="stylesheet" />
+    <script src="~/Content/fontawesome/js/all.js"></script>
+    <link href="~/Content/css/Client_Layout_Style.css" rel="stylesheet" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div>
+        <div class="container-fluid">
+            <div class="row header" style="min-height: 80px; background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white); ">
+                <div class="col-sm-2 logo">
+                    <img src="~/Content/Images/Dlogo.png" height="150" width="200" />
+                </div>
+                <div class="col-sm-8 Heading">
+                    <h2 class="text-center" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; margin-top:5%;font-size:35px;text-transform:uppercase;">Welcome to <span style="color:#59c2be">User Zone</span></h2>
+                </div>
+                <div class="col-sm-1"></div>
+                <div class="col-sm-1 User">
+                    <img src="@ViewBag.UserPics" id="upic" width="100%" style="min-height:80px; border-radius:20%" />
+                    <br />
+                    <h4 style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;padding-left:5%"> Hi,  @ViewBag.UserName</h4> <span></span>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row menu" style="background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white);">
+                <div class="col-sm-2"></div>
+                <div class="col-sm-8">
+                    <nav class="navbar navbar-expand-lg navbar-light nav1" style="box-shadow: #00000073 2px 2px 5px 5px;">
+
+
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNav" style="text-transform: uppercase; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif">
+                            <ul class="navbar-nav">
+                                <li class="nav-item" style="padding-left:1%;">
+                                    @Html.ActionLink("Home", "Index", "Client", new { @class = "nav-link", style = "color:black" })
+
+                                </li>
+                                <li class="nav-item dropdown" style="padding-left:1%;">
+                                    <a class="nav-link dropdown-toggle" style="color:black" href="#" role="button" id="navbarDropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false"> Design Category </a>
+
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                        <li> @Html.ActionLink("Kidsroom Design", "KidsRoomDesign", "Client", new { @class = "dropdown-item", style = "color:black" })</li>
+                                        <li> @Html.ActionLink("House Architecture", "HouseArchitecture", "Client", new { @class = "dropdown-item", style = "color:black" })</li>
+                                        <li> @Html.ActionLink("Garden Design", "GardenDesign", "Client", new { @class = "dropdown-item", style = "color:black" })</li>
+                                        <li> @Html.ActionLink("Hall Design", "HallDesign", "Client", new { @class = "dropdown-item", style = "color:black" })</li>
+                                        <li> @Html.ActionLink("Bedroom Design", "BedroomDesign", "Client", new { @class = "dropdown-item", style = "color:black" })</li>
+                                    </ul>
+
+                                </li>
+
+                                <li class="nav-item" style="padding-left:1.5%;">
+                                    @Html.ActionLink("Feedback", "Feedback", "Client", new { @class = "nav-link", style = "color:black" })
+
+                                </li>
+                                <li class="nav-item" style="padding-left:1.5%;">
+                                    @Html.ActionLink("FindDesigns", "FindDesign", "Client", new { @class = "nav-link", style = "color:black" })
+
+                                </li>
+                                <li class="nav-item" style="padding-left:1.5%;">
+                                    @Html.ActionLink("TopDesigns", "TopDesign", "Client", new { @class = "nav-link", style = "color:black" })
+
+                                </li>
+                                <li class="nav-item" style="padding-left:1.5%;">
+                                    @Html.ActionLink("RequestDesign", "RequestDesign", "Client", new { @class = "nav-link", style = "color:black" })
+
+                                </li>
+                                <li class="nav-item" style="padding-left:1.5%;">
+                                    @Html.ActionLink("MyDesigns", "MyDesign", "Client", new { @class = "nav-link", style = "color:black" })
+
+                                </li>
+
+
+                                <li class="nav-item dropdown" style="padding-left:2%;">
+                                    <a class="nav-link dropdown-toggle" style="color:black" href="#" role="button" id="navbarDropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false"> Settings </a>
+
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                        <li> @Html.ActionLink("MyProfile", "Myprofile", "Client", new { @class = "dropdown-item", style = "color:black" })</li>
+                                        <li> @Html.ActionLink("ChangePassword", "ChangePassword", "Client", new { @class = "dropdown-item", style = "color:black" })</li>
+                                        <li> @Html.ActionLink("LogOut", "LogOut", "Client", new { @class = "dropdown-item", style = "color:black" })</li>
+                                    </ul>
+
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </nav>
+                </div>
+
+                <div class="col-sm-2"></div>
+            </div>
+            <div class="row main" style="padding-top:13px; padding-bottom:13px;">
+                <div class="col-sm-1"></div>
+                <div class="col-sm-10">
+                    @RenderBody()
+                </div>
+                <div class="col-sm-1">
+
+                </div>
+            </div>
+            <div class="container-fluid">
+
+
+                <div clas="row" style="font-family: Cambria, Cochin, Georgia, Times, Times New Roman, serif">
+                    <div class="row text-center p-1" style="font-size: 20px; background-color: black; color: white;">
+                        <div class="col-sm-6">
+                            <p>Copyright &copy; to<a href="https://www.mykss.in" target="_blank" style="text-decoration:none; color:white"> KSS Chitrakoot</a></p>
+                        </div>
+                        <div class="col-sm-6">
+                            <a href="/Client/Developers" style="color: white;text-decoration:none;">
+                                <span>Developed By Students</span>
+
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

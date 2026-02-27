@@ -1,0 +1,306 @@
+﻿
+@{
+    ViewBag.Title = "SignUp";
+    Layout = "~/Views/Shared/General_Layout.cshtml";
+}
+
+<script>
+    $(document).ready(function () {
+        $("#ImgRefresh").click(function () {
+            $.getJSON("/General/GetCaptcha", function (data) {
+                $("#ImgCaptcha").attr("src", "/Content/CaptchaImages/" + data);
+            });
+        });
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $("#btnsave").click(function () {
+            var result = true, name, gender, email, mob, city, cadd, pass, cpass;
+            name = $("#uname").val().trim();
+            email = $("#uemail").val().trim();
+            mob = $("#unum").val().trim();
+            cadd = $("#Add").val().trim();
+            pass = $("#upass").val().trim();
+            cpass = $("#cpass").val().trim();
+            $(".err").remove();
+            if (name.length == 0) {
+                result = false;
+                $("#uname").after("<span class='err'>Please enter your name.</span>");
+            }
+            else if (name.length < 2) {
+                result = false;
+                $("#uname").after("<span class='err'>Please enter your valid name</span>");
+
+            }
+            else {
+                var flag = true;
+                for (x = 0; x < name.length; x++) {
+                    var ch = name.charCodeAt(x);
+                    if (!((ch >= 65 && ch <= 90) || (ch >= 97 && ch <= 122) || ch == 32)) {
+                        flag = false;
+                        break;
+                    }
+                }
+                if (flag == false) {
+                    result = false;
+                    $("#uname").after("<span class='err'>Numbers & special symbols are not allowed.</span>");
+                }
+            }
+            // Gender validation....
+            if ($("#cgender").prop("checked") == false && $("ugenger").prop("checked") == false) {
+                result = false;
+                $("#spgen").after("<span class='err'>Please choose your gender.</span>");
+            }
+            //email validation....
+            if (email.length == 0) {
+                result = false;
+                $("#uemail").after("<span class='err'>Please enter emailId.</span>");
+            }
+            else {
+                if (email.indexOf('@@') <= 0) {
+                    result = false;
+                    $("uemail").after("<span class='err'>Please include an @@ in email.</span>");
+                }
+                else {
+                    var dor = email.indexOf('.');
+                    if (!(dot > 2 && (email.length - dot) >= 3)) {
+                        result = false;
+                        $("#uemail").after("<span class='err'>Please enter a valid Emailid.</span>");
+                    }
+                }
+            }
+            //mobile number validation......
+            if (mob.length == 0) {
+                result = false;
+                $("#unum").after("<span class='err'>Please enter mobile no.</span>");
+            }
+            else if (mob.length != 10) {
+                result = false;
+                $("#unum").after("<span class='err'>Mobile number must have exact 10 digits.</span>");
+            }
+            else {
+                fchar = mob.charCodeAt(0);
+                if (!(fchar >= 54 && fchar <= 57)) {
+                    result = false;
+                    $("#unum").after("<span class='err'>Please enter valid mob no.</span> ");
+                }
+            }
+            // address validation....
+            if (cadd.length == 0) {
+                result = false;
+                $("#Add").after("<span class='err'>Please enter your current Address.</span>");
+            }
+
+            //password validation............
+            if (pass.length == 0) {
+                result = false;
+                $("#upass").after("<span class='err'>Please enter password.</span>");
+
+            }
+            else if (pass.length < 8) {
+                result = false;
+                $("#upass").after("<span class='err'>Password must have at least 8 characters.</span>");
+            }
+            else {
+                var spcount = 0, dgcount = 0, upcount = 0, lwcount = 0;
+                for (x = 0; x < pass.length; x++) {
+                    var ascii = pass.charCodeAt(x);
+                    if (ascii >= 65 && ascii <= 97)
+                        upcount++;
+                    else if (ascii >= 97 && ascii <= 122)
+                        lwcount++;
+                    else if (ascii >= 48 && ascii <= 57)
+                        dgcount++;
+                    else
+                        spcount++;
+                }
+                if (!(upcount >= 1 && lwcount >= 1 && dgcount >= 1 && spcount >= 1)) {
+                    result = false;
+                    $("#upass").after("<span class='err'>Password must have one uppercase, one lowercase, one digit and one special symbl.</span>");
+                }
+            }
+            //confirm password validation....
+            if (cpass.length == 0) {
+                result = false;
+                $("#cpass").after("<span class='err'>Please confirm your password.</span>");
+            }
+            else if (pass != cpass) {
+                result = false;
+                $("#cpass").after("<span class='err'>Password and confirm password must be same.</span>");
+            }
+            return result;
+        });
+    });
+</script>
+<div class="row" style=" background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white); ">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+        <div class="row">
+            <div id="login-box">
+                <form action="/General/SignUp" method="post" enctype="multipart/form-data">
+                    <h1 style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; font-size: 45px; font-weight: bold; 
+      text-align: center; margin-top: 20px; color: #152325">Sign Up</h1>
+                    <p class="text-center-danger">@ViewBag.Message</p>
+                    <div class="row">
+                        <div class="col-sm-1"></div>
+                        <div class="col-sm-10" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">
+                            <input type="text" id="uname" name="Name" class="box" placeholder="Enter Your Name" />
+                            <span style="margin-left:30px">Gender:</span>
+                            <input type="radio" name="Gender" id="cgender" value="Male" style="height:20px;width:25px;margin-left:30px" />Male
+                            <input type="radio" name="Gender" id="ugender" value="Female" style="height: 20px; width: 25px; margin-left: 30px" />Female <br /><br />
+                            <input type="email" id="uemail" name="Email_Id" class="box" placeholder="Enter Your Email" />
+
+                            <input type="number" name="Mob_No" id="unum" class="box" placeholder="Enetr you mob No." style="float:right" /><br /><br />
+                            <input type="password" id="pass" name="Upass" class="box" placeholder="Password" />
+                            <input type="password" name="Cpass" id="cpass" placeholder="Confirm password" class="box" style="float:right"/><br /><br />
+                            <img id="ImgCaptcha" width="250" height="40" src="/Content/CaptchaImages/@ViewBag.Image" />
+                            <img id="ImgRefresh" width="30" height="30" src="~/Content/Images/refresh.png" style="cursor:pointer;" />
+                            <input type="text" name="TxtCaptcha" placeholder="Enter Captcha" class="box" style="float:right" /><br /><br />
+                            <input type="file" name="UserPic" id="UserPic" class="box" />
+                            <textarea class="form-control box" id="Add" name="Address" placeholder="Address..." style="float:right"></textarea>
+                            <input type="submit" id="btnsave" name="signup_submit" value="Register Now" style="height: 45px; width: 200px; margin: 40px; border-radius: 20px; background-image:linear-gradient(#4d85ab)" />
+                            <input type="reset" id="btnreset" value="Reset" class="box" style="margin: 40px; border-radius: 20px; background-image: linear-gradient(#4d85ab); height: 45px; width: 200px" />
+                        </div>
+                        <div class="col-sm-1"></div>
+                    </div>
+                </form>
+                @ViewBag.Message
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-3"></div>
+</div>
+
+<style>
+    .box {
+        height: 40px;
+        width: 280px;
+    }
+
+    .err {
+        color: brown;
+        font-size: 15px;
+    }
+
+    *:focus {
+        outline: none;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-size: 16px;
+        color: #302424;
+        font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; 
+        background-image: linear-gradient(to left,#e2f2f759,#cdecf68c,#dcf2f94c);
+    }
+
+    #login-box {
+        position: relative;
+        margin: 5% auto;
+        min-height: 590px;
+        background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white);
+        border-radius: 2px;
+        box-shadow: 10px 10px 10px;
+    }
+
+    .left {
+        position: absolute;
+        top: 0;
+        left: 10px;
+        box-sizing: border-box;
+        padding: 40px;
+        height: 500px;
+    }
+
+    h1 {
+        margin: 0 0 20px 0;
+        font-weight: 300;
+        font-size: 28px;
+    }
+
+
+
+
+
+
+
+    .or {
+        position: absolute;
+        top: 220px;
+        left: 280px;
+        width: 40px;
+        height: 40px;
+        background: #DDD;
+        border-radius: 50%;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        line-height: 40px;
+        text-align: center;
+    }
+
+    .right {
+        position: absolute;
+        top: 0;
+        right: 0;
+        box-sizing: border-box;
+        padding: 40px;
+        width: 300px;
+        height: 400px;
+        background: url('https://goo.gl/YbktSj');
+        background-size: cover;
+        background-position: center;
+        border-radius: 0 2px 2px 0;
+    }
+
+    #ugender {
+        font-family: 'Roboto', sans-serif;
+        font-weight: 400;
+        font-size: 15px;
+    }
+
+    .right .loginwith {
+        display: block;
+        margin-bottom: 40px;
+        font-size: 28px;
+        color: #000000;
+        text-align: center;
+    }
+
+    button.social-signin {
+        margin-bottom: 20px;
+        width: 220px;
+        height: 36px;
+        border: none;
+        border-radius: 2px;
+        color: #FFF;
+        font-family: 'Roboto', sans-serif;
+        font-weight: 500;
+        transition: 0.2s ease;
+        cursor: pointer;
+    }
+
+        button.social-signin:hover,
+        button.social-signin:focus {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            transition: 0.2s ease;
+        }
+
+        button.social-signin:active {
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+            transition: 0.2s ease;
+        }
+
+        button.social-signin.facebook {
+            background: #32508E;
+        }
+
+        button.social-signin.twitter {
+            background: #55ACEE;
+        }
+
+        button.social-signin.google {
+            background: #DD4B39;
+        }
+</style>
+

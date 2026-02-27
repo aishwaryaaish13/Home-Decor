@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewBag.Title = "PostDesigns";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+<body>
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-sm-2"></div>
+
+
+            <div class="col-sm-8 " style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; border:solid;padding-bottom:2px;  width:750px; box-shadow:2px 2px 2px 2px #000000;margin-top:5%;margin-bottom:5%;">
+                <form action="/Admin/PostDesigns" method="post" enctype="multipart/form-data">
+                    <center><h2 class="text-center p-3">Post Designs</h2></center>
+                    <br />
+
+
+
+
+
+                    <label for="exampleFormControlInput1">Tittle</label>
+                    <center> <input type="text" class="form-control" id="exampleFormControlInput1" name="Title" placeholder="Topic/Title" /></center>
+                    <br />
+                    <label class="form-label">Category</label>
+                    <select class="form-select" name="Category">
+                        <option>Category</option>
+                        <option>Lawn</option>
+                        <option>Kitchen</option>
+                        <option>Home</option>
+                        <option>BedRoom</option>
+                    </select>
+
+                    <br />
+                    <label for="exampleFormControlTextarea1">Description</label>
+                    <center><textarea class="form-control" name="Description" id="exampleFormControlTextarea1" rows="4" placeholder="Description...."></textarea></center>
+                    <br />
+                    <br />
+                    <h5> Choose a Picture: <input type="file" class="h6" name="UserPic" /></h5>
+                    <button type="submit" class="btn-toolbar mb-4 " style="margin-top:2%;margin-left:2%">Upload</button>
+
+                   <p>@ViewBag.msg</p>
+                </form>
+            </div>
+
+            <div class="col-sm-2"></div>
+        </div>
+    </div>
+</body>

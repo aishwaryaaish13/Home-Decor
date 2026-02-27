@@ -1,0 +1,115 @@
+﻿
+@{
+    ViewBag.Title = "AddNotification";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+@using DreamHome.Models
+@model IEnumerable<NotificationMaster>
+<script>
+    $(document).ready(function () {
+        $(".del").click(function () {
+            var curRow = $(this).parents("tr");
+            var nid = curRow.find("td").eq(0).text().trim();
+            //Deleting record from database uding AJAX
+
+            $.getJSON("/Admin/RemoveNoti?NotificationId=" + nid, function (data) {
+                if (data == "SUCCESS") {
+                    curRow.slideUp(500);
+                    alert("Sorry! unable to delete notification.");
+
+                }
+                else
+                    alert("Notification deleted successfully.");
+
+            });
+        });
+    });
+
+    $(document).ready(function () {
+        //TO load notification text in modal on edit
+        $(".edit").click(function () {
+            myrow = $(this).parents("tr");
+            var nmsg = myrow.find("td").eq(1).text().trim();
+            $("#txt").val(nmsg);
+        });
+        //To save updated notification in database
+        $("#btnupdate").click(function () {
+            var nid = myrow.find("td").eq(0).text().trim();
+            var newNoti = $("#txt").val().trim();
+            $.getJSON("/Admin/UpdateNoti?NotificationId=" + nid + "&Message=" + newNoti, function (result) {
+                if (result == "SUCCESS") {
+                    $("#btnclose").trigger("click");
+                    myrow.find("td").eq(1).text(newNoti);
+                    alert("Sorry! unable to update notification.");
+
+                }
+                else
+                    alert("Notification updated successsfully.");
+
+            });
+        });
+    });
+</script>
+<div class="row">
+    <div class="col-sm-12" style="border:1px solid black; box-shadow:2px 2px 2px 2px; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; padding-inline:10%; padding-top:10%; padding-bottom:10%; margin-top:3%;">
+        <h2 class="text-center">Add Notification&ensp;&ensp;<i class="fa-regular fa-bell"></i></h2><hr />
+        <form action="/Admin/AddNotification" method="post">
+            <div class="mb-3">
+                <label for="exampleFormControlTextAarea1" class="form-label">Notification</label>
+                <textarea class="form-control" id="exampleFormControlTextarea1" name="Notification_Text" rows="3" placeholder="Your Notification Message......."></textarea>
+            </div>
+            <button type="submit" class="btn-toolbar">Save</button>
+            <h6 class="text-center" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif">@ViewBag.Message</h6>
+        </form>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <h3 class="text-center mt-3" style="color:black;font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">Manage Notification</h3>
+        <table class="table table-striped">
+            <tr class="text-white" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif; background-color:black;">
+                <td>Notificatin Id</td>
+                <td>Notification Text</td>
+                <td>Notification Date</td>
+                <td colspan="2" class="text-center">Manage</td>
+            </tr>
+            @{
+                foreach (NotificationMaster nm in Model)
+                {
+                    <tr style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">
+                        <td>@nm.Notification_Id</td>
+                        <td>@nm.Notification_Text</td>
+                        <td>@nm.Notification_DT</td>
+                        <td>
+                            <span class="edit fa fa-pencil h5" style="cursor:pointer; color:black"
+                                  title="Edit" data-bs-toggle="modal" data-bs-target="#exampleModal"></span>
+                        </td>
+                        <td>
+                            <span class="del fa fa-remove text-danger h4" style="cursor:pointer;" title="Delete"></span>
+                        </td>
+                    </tr>
+
+                }
+            }
+        </table>
+    </div>
+</div>
+<!--Modal Start-->
+<div class="modal" tabindex="-1" id="exampleModal" aria-labelledby="exampleModalLabel" aria-hidden="true" style="font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Notification</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <textarea id="txt" placeholder="Enter udated notification text" rows="4" class="form-control"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btnclose" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" id="btnupdate" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Modal End-->

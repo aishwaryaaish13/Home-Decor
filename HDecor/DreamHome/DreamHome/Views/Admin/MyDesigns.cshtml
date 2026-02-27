@@ -1,0 +1,38 @@
+﻿
+@{
+    ViewBag.Title = "MyDesigns";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+
+@using DreamHome.Models
+@model IEnumerable<UploadMaster>
+
+<div class="row" style="margin-bottom:12%">
+
+    <div class="col-sm-12" style="display:flex;margin-top:15%;">
+
+
+
+        @{
+            int n = 1;
+            foreach (UploadMaster sm in Model)
+            {
+                <div class="card" style="width:15%;margin-left:8%; box-shadow:2px 2px 8px 5px;  margin-right:3%">
+
+                    <img src="/Content/Designs/@sm.Img_File" class="card-img-top" style=" height:220px; width:9.8rem;" alt="...">
+                    <div class="card-body">
+                        <p class="card-text">@sm.Description</p>
+                    </div>
+
+                </div>
+                if (n % 3 == 0)
+                {
+                    <br />
+                }
+
+                n++;
+            }
+        }
+
+    </div>
+

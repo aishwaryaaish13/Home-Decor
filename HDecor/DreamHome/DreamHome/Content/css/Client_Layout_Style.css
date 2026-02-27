@@ -1,0 +1,9 @@
+﻿.main {
+    min-height: 600px;
+    background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white);
+}
+
+.header {
+    background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white);
+    font-family: Cambria, Cochin, Georgia, Times, Times New Roman, serif
+}

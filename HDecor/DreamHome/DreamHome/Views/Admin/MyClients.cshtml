@@ -1,0 +1,67 @@
+﻿
+@{
+    ViewBag.Title = "MyClients";
+    Layout = "~/Views/Shared/Admin_Layout.cshtml";
+}
+@using DreamHome.Models
+@model IEnumerable<ClientMaster>
+<div class="row">
+    <div class="col-sm-12 h3 mt-3 mb-0 text-center" style="padding-top:5px; padding-bottom:5px; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">Client's Records</div>
+</div>
+<p class="text-centre">@TempData["msg"]</p>
+<!--Details Start-->
+<div class="row">
+    <div class="col-sm-12" style="background-color:aliceblue;overflow:scroll; font-family:Cambria, Cochin, Georgia, Times, Times New Roman, serif;">
+        <table class="table table-striped">
+            <tr class="bg-dark text-white">
+                <th>SNo.</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Mob No</th>
+                <th>EmailID</th>
+                <th>Pic</th>
+                <th>Reg Dt</th>
+                <th>Address</th>
+                <th>Delete</th>
+            </tr>
+            @{ 
+                int n = 1;
+                foreach(ClientMaster cm in Model)
+                {
+                    string picpath = string.Empty;
+                    if (cm.Img_File.Length > 0)
+                    {
+                        picpath = "/Content/UserPics/" + cm.Img_File;
+                    }
+                    else if (cm.Gender == "Male")
+                    {
+                        picpath = "/Content/Images/male.jpeg";
+                    }
+                    else
+                    {
+                        picpath = "/Content/Images/female.jpeg";
+                    }
+                        <tr>
+                            <td>@n</td>
+                            <td>@cm.Name</td>
+                            <td>@cm.Gender</td>
+                            <td>@cm.Mob_No</td>
+                            <td>@cm.Email_Id</td>
+                            <td>
+                                <img src="@picpath" width="60px" height="60px" style="border-radius::50%" />
+                            </td>
+                            <td>@cm.Reg_Dt</td>
+                            <td>@cm.Address</td>
+                            <td>
+                                <a href="/Admin/RemoveUser/?uid=@cm.Email_Id">
+                                    <i class="fa fa-remove text-danger" title="Delete" style="cursor:pointer;"></i>
+                                </a>
+                            </td>
+
+                        </tr>
+                }
+            }
+        </table>
+    </div>
+</div>
+

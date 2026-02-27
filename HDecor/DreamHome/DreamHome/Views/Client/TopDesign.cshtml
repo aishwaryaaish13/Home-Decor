@@ -1,0 +1,37 @@
+﻿
+@{
+    ViewBag.Title = "TopDesign";
+    Layout = "~/Views/Shared/Client_Layout.cshtml";
+}
+@using DreamHome.Models
+@model IEnumerable<UploadMaster>
+
+<div class="row">
+    <div class="col-sm-1"></div>
+    <div class="col-sm-10" style="display:flex;padding-top:9%;">
+
+
+
+        @{
+            foreach (UploadMaster um in Model)
+            {
+                <div class="card" style="width:18rem;margin-left:3%">
+
+                    <img src="/Content/Designs/@um.Img_File" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <p class="card-text">@um.Description</p>
+                    </div>
+
+                </div>
+
+
+
+            }
+        }
+
+    </div>
+    <div class="col-sm-1"></div>
+
+
+</div>
+

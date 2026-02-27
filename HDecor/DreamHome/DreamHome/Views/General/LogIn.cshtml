@@ -1,0 +1,102 @@
+﻿
+@{
+    ViewBag.Title = "LogIn";
+    Layout = "~/Views/Shared/General_Layout.cshtml";
+}
+<script>
+    $(document).ready(function () {
+        $("#btnsave").click(function () {
+
+            var res = true, email, pass, zone;
+            email = $("#email").val().trim();
+            pass = $("#upwd").val().trim();
+            $(".err").remove();
+
+            if (email.length == 0) {
+                res = false;
+                $("#email").after("<span class='err'>Please enter emailId.</span>");
+            }
+            else {
+                if (email.indexOf('@@') <= 0) {
+                    res = false;
+                    $("#email").after("<span class='err'>Please include an @@ in email.</span>");
+                }
+                else {
+                    var dor = email.indexOf('.');
+                    if (!(dot > 2 && (email.length - dot) >= 3)) {
+                        res = false;
+                        $("#email").after("<span class='err'>Please enter a valid Emailid.</span>");
+                    }
+                }
+            }
+            if (pass.length == 0) {
+                res = false;
+                $("#upwd").after("<span class='err'>Please enter password.</span>");
+
+            }
+            else if (pass.length < 8) {
+                res = false;
+                $("#upwd").after("<span class='err'>Password must have at least 8 characters.</span>");
+            }
+            else {
+                var spcount = 0, dgcount = 0, upcount = 0, lwcount = 0;
+                for (x = 0; x < pass.length; x++) {
+                    var ascii = pass.charCodeAt(x);
+                    if (ascii >= 65 && ascii <= 97)
+                        upcount++;
+                    else if (ascii >= 97 && ascii <= 122)
+                        lwcount++;
+                    else if (ascii >= 48 && ascii <= 57)
+                        dgcount++;
+                    else
+                        spcount++;
+                }
+                if (!(upcount >= 1 && lwcount >= 1 && dgcount >= 1 && spcount >= 1)) {
+                    res = false;
+                    $("#upwd").after("<span class='err'>Password must have one uppercase, one lowercase, one digit and one special symbl.</span>");
+                }
+            }
+            return res;
+        });
+
+    });
+</script>
+<style>
+    .err {
+        color: brown;
+        
+    }
+    
+</style>
+<div class="row" style="background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white);">
+    <div class="col-sm-4"></div>
+    <div class="col-sm-4" style="font-family: Cambria, Cochin, Georgia, Times, Times New Roman, serif; " >
+        <div class="ml-2 mr-2 p-2" style="background-image: linear-gradient(to right,rgb(245, 246, 246),rgb(196, 234, 241),white); border: 5px lightblue; margin-top: 100px; margin-bottom: 100px; background-color: #d4eef7bf; box-shadow: 15px 15px 15px; border-radius: 7px;">
+            <form action="/General/LogIn" method="post">
+                <center><span style="font-size:30px; font-weight:bold; font-family:'Cambria Math'">Login Here</span></center>
+                <div class="mb-3">
+                    <label for="uemail" class="form-label"><i class="fa fa-envelope"></i> Email ID</label>
+                    <input type="email" class="form-control" id="email" name="UserId" placeholder="Enter your Email ID">
+                </div>
+                <div class="mb-3">
+                    <label for="upwd" class="form-label"><i class="fa fa-lock"></i> Password</label>
+                    <input type="password" class="form-control" id="upwd" name="pass" placeholder="Enter Your Password...." />
+                </div>
+                <div class="mb-3">
+                    <select class="form-select"  name="UserType"  id="DdlUType" >
+                        <option value="">User Type</option>
+                        <option value="CLIENT">Client</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <a href="#" style="text-decoration:none">Forget Password?</a>
+                </div>
+                <div class="mb-3">
+                    <center> <input type="submit" value="Login" style="font-size: 20px; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; border:solid;"></center>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-sm-4"></div>
+</div>

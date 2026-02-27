@@ -1,0 +1,25 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>LogOut</title>
+    <script src="~/Content/js/jquery-3.7.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            window.history.forward();
+            window.setTimeout("window.location.href = '/'", 3000);
+        });
+    </script>
+</head>
+<body>
+    <div> 
+        <h3>You are Logged out successfully.</h3>
+    </div>
+</body>
+</html>
